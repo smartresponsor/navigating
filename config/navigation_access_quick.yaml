@@ -76,6 +76,7 @@ navigation:
           metadata:
             namespace_provider: App\Accessing\Service\Http\Access\AccessSecurityFlowService
             route_name: access.switch
+            csrf_token_id: access.switch
             domain: access
             resource: access
             operation: switch_user
@@ -92,6 +93,7 @@ navigation:
           metadata:
             namespace_provider: App\Accessing\Service\Http\Access\AccessSecurityFlowService
             route_name: access.signout
+            csrf_token_id: access.signout
             domain: access
             resource: access
             operation: signout

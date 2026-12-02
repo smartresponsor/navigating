@@ -36,8 +36,10 @@ final class NavigationSynchronizationContractTest extends TestCase
         self::assertSame('access.password', $items['access_password']['metadata']['route_name']);
         self::assertSame('POST', $items['access_switch']['metadata']['http_method']);
         self::assertSame('access.switch', $items['access_switch']['metadata']['route_name']);
+        self::assertSame('access.switch', $items['access_switch']['metadata']['csrf_token_id']);
         self::assertSame('POST', $items['access_signout']['metadata']['http_method']);
         self::assertSame('access.signout', $items['access_signout']['metadata']['route_name']);
+        self::assertSame('access.signout', $items['access_signout']['metadata']['csrf_token_id']);
     }
 
     private static function read(string $relativePath): string
