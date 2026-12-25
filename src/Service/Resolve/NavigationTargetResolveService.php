@@ -37,7 +37,8 @@ final readonly class NavigationTargetResolveService implements NavigationTargetR
 
     private function resolveRouteUrl(NavigationTarget $target): string
     {
-        if (null === $target->route || '' === trim($target->route)) {
+        $route = trim($target->route ?? '');
+        if ('' === $route) {
             return '';
         }
 
@@ -46,7 +47,7 @@ final readonly class NavigationTargetResolveService implements NavigationTargetR
         }
 
         try {
-            return $this->urlGenerator->generate($target->route, $target->params);
+            return $this->urlGenerator->generate($route, $target->params);
         } catch (RouteNotFoundException) {
             return '';
         }
@@ -71,7 +72,8 @@ final readonly class NavigationTargetResolveService implements NavigationTargetR
 
     private function normalizePath(string $path): string
     {
-        if ('' === trim($path)) {
+        $path = trim($path);
+        if ('' === $path) {
             return '/';
         }
 
